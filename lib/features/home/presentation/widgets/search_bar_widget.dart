@@ -43,7 +43,10 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
       ),
       child: TextField(
         controller: _controller,
-        onChanged: widget.onChanged,
+        onChanged: (v) {
+            widget.onChanged(v);
+            setState(() {});
+          },
         style: AppTextStyles.bodyMedium,
         decoration: InputDecoration(
           hintText: widget.hint,
